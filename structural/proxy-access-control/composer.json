@@ -1,0 +1,15 @@
+{
+    "name": "chahir/proxy-php-document",
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "chainstrument",
+            "email": "minitutoriel@gmail.com"
+        }
+    ],
+    "require": {}
+}

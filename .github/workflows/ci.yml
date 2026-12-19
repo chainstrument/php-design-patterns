@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_sqlite
+          tools: composer
+
+      - name: Lint
+        run: find . -name '*.php' -not -path '*/vendor/*' -print0 | xargs -0 -n1 php -l
+
+      - name: Run every example and its tests
+        run: |
+          set -e
+          for dir in */*/; do
+            echo "::group::$dir"
+            cd "$dir"
+            if [ -f composer.json ]; then composer install --no-interaction --no-progress; fi
+            if [ -f public/index.php ]; then php public/index.php; else php index.php; fi
+            if [ -d tests ]; then vendor/bin/phpunit tests; fi
+            cd - > /dev/null
+            echo "::endgroup::"
+          done

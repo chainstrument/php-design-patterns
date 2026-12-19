@@ -1,0 +1,9 @@
+vendor/
+.env
+*.sqlite
+structural/bridge-logger/logs/*
+!structural/bridge-logger/logs/.gitkeep
+structural/bridge-storage/public/docs/*
+!structural/bridge-storage/public/docs/manual.txt
+.phpunit.result.cache
+.phpunit.cache/
